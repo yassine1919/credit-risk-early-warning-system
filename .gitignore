@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated datasets and serialized model artifacts (reproducible via src/ scripts)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.pkl
+data/processed/*.joblib
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# OS & IDE files
+Thumbs.db
+.DS_Store
+*.log
+.vscode/
