@@ -1,0 +1,15 @@
+feature,driver_label,test_type,default_mean_or_top_rate,performing_mean_or_base_rate,statistic,p_value,effect_size_metric,effect_size,significant_001
+dti_ratio,Debt-to-Income Ratio (DTI),Welch t-test,0.4357,0.2993,38.422,2.731466091632155e-225,Cohen d,1.1425,True
+credit_score,Credit Score,Welch t-test,643.3916,737.754,-48.742,0.0,Cohen d,1.4181,True
+dscr,Debt-Service Coverage Ratio (DSCR),Welch t-test,1.6394,2.4397,-41.75,2.8206333260234615e-289,Cohen d,0.7334,True
+annual_income_eur,Annual Income (EUR),Welch t-test,36328.3556,54145.2686,-30.436,2.1566393110135404e-165,Cohen d,0.668,True
+interest_rate_pct,Interest Rate (%),Welch t-test,9.4386,5.9594,44.434,2.4655692010055077e-275,Cohen d,1.3311,True
+rolling_3m_avg_dpd,Rolling 3M Avg DPD (days),Welch t-test,67.9752,0.3439,141.294,0.0,Cohen d,12.6867,True
+latest_utilization_rate,Latest Credit Utilization Rate,Welch t-test,0.8348,0.2516,152.111,0.0,Cohen d,5.7614,True
+utilization_trend_6m,6M Credit Utilization Trend,Welch t-test,0.2739,0.0023,71.415,0.0,Cohen d,2.2718,True
+loan_purpose,Loan Purpose,Chi-Square (df=6),0.1607,0.0377,299.802,9.019475367163216e-62,Cramer V,0.1549,True
+collateral_status,Collateral Status,Chi-Square (df=3),0.1414,0.0422,257.359,1.6754172097449778e-55,Cramer V,0.1435,True
+employment_status,Employment Status,Chi-Square (df=4),0.223,0.0425,310.028,7.439130818826423e-66,Cramer V,0.1575,True
+risk_tier,EWS Risk Tier,Chi-Square (df=3),0.913,0.0,8331.177,0.0,Cramer V,0.8164,True
+dti_tier,DTI Tier,Chi-Square (df=4),0.5095,0.0187,1550.831,0.0,Cramer V,0.3522,True
+income_bracket,Income Bracket,Chi-Square (df=4),0.2677,0.0177,741.948,2.8743478624685386e-159,Cramer V,0.2436,True

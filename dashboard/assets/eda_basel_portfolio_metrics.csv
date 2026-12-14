@@ -1,0 +1,2 @@
+total_loans,defaulted_loans,total_ead_eur,defaulted_ead_eur,count_weighted_pd_pct,exposure_weighted_pd_pct,exposure_weighted_lgd_pct,total_expected_loss_eur,expected_loss_rate_bps,realized_credit_loss_eur,high_critical_ead_eur,high_critical_el_share_pct
+12500,1213,639718651.01,22624620.34,9.7,3.28,23.95,6097228.84,95.3,6793839.13,94746983.42,99.53
