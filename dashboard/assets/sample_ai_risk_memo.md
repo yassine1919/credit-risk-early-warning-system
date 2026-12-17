@@ -1,6 +1,6 @@
 # Credit Risk Early-Warning & Compliance Memo — LOAN-002547
 
-**Borrower:** Erika da Marques (`CUST-003044`) — Porto, Portugal  
+**Borrower ID:** `CUST-003044` (Anonymized) — Porto, Portugal  
 **Facility:** Mortgage | Unsecured | Employment: Self-Employed  
 **Model Engine:** Logistic Regression (Alert Cutoff: `0.10`) | **Mode:** Deterministic Compliance Engine
 

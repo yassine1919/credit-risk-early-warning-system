@@ -91,6 +91,65 @@ STREAMLIT_CUSTOM_CSS = f"""
     .bnp-kpi-card.risk-info {{
         border-top-color: {STEEL_BLUE};
     }}
+    .st-key-copilot_card_frame {{
+        background-color: #FFFFFF;
+        border: 1px solid #D0D7DE !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 16px rgba(15, 61, 62, 0.08);
+        padding: 1rem 1.2rem;
+    }}
+    .copilot-card-header {{
+        background-color: #0F3D3E;
+        color: #FFFFFF;
+        padding: 0.9rem 1.25rem;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+    }}
+    .copilot-card-title {{
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: #FFFFFF;
+    }}
+    .copilot-card-subtitle {{
+        font-size: 0.8rem;
+        color: #CBD5E1;
+        margin-top: 0.15rem;
+    }}
+    .status-pill-gemini {{
+        background-color: {BNP_EMERALD};
+        color: #FFFFFF;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }}
+    .status-pill-failsafe {{
+        background-color: #1E293B;
+        color: #FDE68A;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid {WARM_AMBER};
+    }}
+    .lineage-audit-badge {{
+        background-color: {LIGHT_SURFACE};
+        border: 1px solid #D0D7DE;
+        border-left: 3px solid #0F3D3E;
+        border-radius: 6px;
+        padding: 0.35rem 0.65rem;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: #334155;
+        font-family: "Consolas", "Courier New", monospace;
+    }}
 </style>
 """
 

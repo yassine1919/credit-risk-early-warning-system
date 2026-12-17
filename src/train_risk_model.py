@@ -26,6 +26,7 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from urllib.parse import quote
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -137,7 +138,8 @@ def load_modeling_dataset(db_path: Path = DB_PATH) -> pd.DataFrame:
     FROM mart_loan_risk_features
     ORDER BY loan_id ASC
     """
-    with sqlite3.connect(db_path) as conn:
+    uri = f"file:{quote(db_path.resolve().as_posix(), safe='/:')}?mode=ro"
+    with sqlite3.connect(uri, uri=True) as conn:
         df = pd.read_sql_query(query, conn)
     return df
 

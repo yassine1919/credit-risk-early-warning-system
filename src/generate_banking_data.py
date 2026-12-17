@@ -29,7 +29,6 @@ from typing import Dict, Tuple
 
 import numpy as np
 import pandas as pd
-from faker import Faker
 
 RANDOM_SEED = 42
 
@@ -156,10 +155,6 @@ def generate_customers(
     if rng is None:
         rng = np.random.default_rng(RANDOM_SEED)
 
-    fake_pt = Faker("pt_PT")
-    fake_en = Faker("en_GB")
-    Faker.seed(RANDOM_SEED)
-
     city_names = [c[0] for c in CITY_CATALOG]
     city_countries = {c[0]: c[1] for c in CITY_CATALOG}
     city_income_mult = {c[0]: c[2] for c in CITY_CATALOG}
@@ -169,12 +164,6 @@ def generate_customers(
     cities = rng.choice(city_names, size=n_customers, p=city_probs)
     countries = np.array([city_countries[c] for c in cities])
     city_mult = np.array([city_income_mult[c] for c in cities])
-
-    # Generate culturally realistic names aligned with Portugal vs broader EU hubs
-    full_names = [
-        fake_pt.name() if country == "Portugal" else fake_en.name()
-        for country in countries
-    ]
 
     emp_labels = [e[0] for e in EMPLOYMENT_STATUSES]
     emp_income_mult = {e[0]: e[1] for e in EMPLOYMENT_STATUSES}
@@ -237,7 +226,6 @@ def generate_customers(
     customers_df = pd.DataFrame(
         {
             "customer_id": [f"CUST-{i:06d}" for i in range(1, n_customers + 1)],
-            "full_name": full_names,
             "age": age,
             "city": cities,
             "country": countries,

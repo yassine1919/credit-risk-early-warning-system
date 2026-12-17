@@ -138,7 +138,6 @@ base_features AS (
     SELECT
         l.loan_id,
         l.customer_id,
-        c.full_name,
         c.age,
         c.city,
         c.country,

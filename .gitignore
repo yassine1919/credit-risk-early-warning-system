@@ -2,6 +2,10 @@
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
 
 # Python virtual environments & bytecode
 .venv/
@@ -14,6 +18,8 @@ __pycache__/
 
 # Databases
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 

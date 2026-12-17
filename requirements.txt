@@ -10,3 +10,4 @@ streamlit>=1.32.0
 plotly>=5.20.0
 python-dotenv>=1.0.0
 nbformat>=5.9.0
+google-genai>=3.8.0

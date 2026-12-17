@@ -19,6 +19,7 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
+from urllib.parse import quote
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -58,7 +59,8 @@ def load_warehouse_data(db_path: Path = DB_PATH) -> Tuple[pd.DataFrame, pd.DataF
     if not db_path.exists():
         raise FileNotFoundError(f"Warehouse database not found at {db_path}")
 
-    with sqlite3.connect(db_path) as conn:
+    uri = f"file:{quote(db_path.resolve().as_posix(), safe='/:')}?mode=ro"
+    with sqlite3.connect(uri, uri=True) as conn:
         loans_df = pd.read_sql_query("SELECT * FROM mart_loan_risk_features", conn)
         monthly_traj_df = pd.read_sql_query(
             """

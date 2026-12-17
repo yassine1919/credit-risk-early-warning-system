@@ -12,7 +12,7 @@ model (`data/processed/champion_risk_model.joblib`):
    reliably offline without external credentials.
 3. Critical-Risk Portfolio Breach Alert Formatter (`RiskCopilot.send_breach_alert`):
    Defaults strictly to `--dry-run` mode; prepares an executive escalation email
-   addressed to `yassineealbouchi@gmail.com` without sending external emails
+   addressed to `ALERT_RECIPIENT_EMAIL` (configured in `.env`) without sending external emails
    unless explicitly invoked with `--send-live` and valid SMTP credentials.
 """
 
@@ -199,7 +199,6 @@ class RiskCopilot:
         return {
             "loan_id": str(row["loan_id"]),
             "customer_id": str(row["customer_id"]),
-            "full_name": str(row["full_name"]),
             "city": str(row["city"]),
             "country": str(row["country"]),
             "loan_purpose": str(row["loan_purpose"]),
@@ -261,7 +260,7 @@ class RiskCopilot:
 
         memo = (
             f"# Credit Risk Early-Warning & Compliance Memo — {exp['loan_id']}\n\n"
-            f"**Borrower:** {exp['full_name']} (`{exp['customer_id']}`) — {exp['city']}, {exp['country']}  \n"
+            f"**Borrower ID:** `{exp['customer_id']}` (Anonymized) — {exp['city']}, {exp['country']}  \n"
             f"**Facility:** {exp['loan_purpose']} | {exp['collateral_status']} | Employment: {exp['employment_status']}  \n"
             f"**Model Engine:** {self.model_name} (Alert Cutoff: `{exp['optimal_threshold']:.2f}`) | **Mode:** Deterministic Compliance Engine\n\n"
             f"## 1. Executive Risk Quantification\n"
@@ -292,7 +291,7 @@ class RiskCopilot:
                 return None
             url = (
                 "https://generativelanguage.googleapis.com/v1beta/models/"
-                f"gemini-2.5-flash:generateContent?key={api_key}"
+                "gemini-2.5-flash:generateContent"
             )
             payload = {
                 "contents": [{"parts": [{"text": prompt_text}]}],
@@ -301,7 +300,10 @@ class RiskCopilot:
             req = urllib.request.Request(
                 url,
                 data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
                 method="POST",
             )
             try:
@@ -363,7 +365,12 @@ class RiskCopilot:
                 + deterministic_memo
             )
             llm_text = self._call_optional_llm(llm_prompt, chosen_provider)
-            if llm_text:
+            required_markers = (
+                exp["loan_id"],
+                f"{exp['predicted_pd'] * 100.0:.2f}%",
+                f"{exp['model_expected_loss_eur']:,.2f}",
+            )
+            if llm_text and all(marker in llm_text for marker in required_markers):
                 return llm_text
 
         return deterministic_memo
@@ -382,7 +389,10 @@ class RiskCopilot:
         )
         top_breaches = breaches.head(top_n)
 
-        recipient = os.getenv("ALERT_RECIPIENT_EMAIL", "yassineealbouchi@gmail.com").strip()
+        recipient = (
+            os.getenv("ALERT_RECIPIENT_EMAIL", "").strip()
+            or "risk-alerts@portfolio.local"
+        )
         sender = os.getenv("SMTP_USER", "risk-ews-alerts@portfolio.local").strip() or "risk-ews-alerts@portfolio.local"
         subject = (
             f"[EARLY-WARNING BREACH] {len(breaches):,} Critical Loans Above "
@@ -406,7 +416,7 @@ class RiskCopilot:
             top_breaches[
                 [
                     "loan_id",
-                    "full_name",
+                    "customer_id",
                     "city",
                     "loan_purpose",
                     "predicted_pd",
@@ -444,6 +454,13 @@ class RiskCopilot:
         smtp_port = int(os.getenv("SMTP_PORT", "587"))
         smtp_user = os.getenv("SMTP_USER", "").strip()
         smtp_pass = os.getenv("SMTP_APP_PASSWORD", "").strip()
+        env_recipient = os.getenv("ALERT_RECIPIENT_EMAIL", "").strip()
+
+        if not env_recipient or env_recipient.lower().endswith(".local"):
+            payload["status"] = (
+                "SKIPPED_MISSING_RECIPIENT_CONFIG (Configure valid ALERT_RECIPIENT_EMAIL in .env)"
+            )
+            return payload
 
         if not smtp_user or not smtp_pass:
             payload["status"] = (

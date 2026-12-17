@@ -23,7 +23,6 @@ PRAGMA foreign_keys = ON;
 -- -----------------------------------------------------------------------------
 CREATE TABLE dim_customers (
     customer_id             TEXT PRIMARY KEY,
-    full_name               TEXT NOT NULL,
     age                     INTEGER NOT NULL CHECK (age BETWEEN 18 AND 85),
     city                    TEXT NOT NULL,
     country                 TEXT NOT NULL,
@@ -39,7 +38,6 @@ CREATE TABLE dim_customers (
 WITH ranked_customers AS (
     SELECT
         customer_id,
-        TRIM(full_name) AS full_name,
         age,
         city,
         TRIM(country) AS country,
@@ -73,7 +71,6 @@ WITH ranked_customers AS (
 dedup_customers AS (
     SELECT
         customer_id,
-        full_name,
         age,
         city AS raw_city,
         CASE LOWER(TRIM(city))
@@ -129,7 +126,6 @@ emp_tenure_stats AS (
 cleaned_customers AS (
     SELECT
         d.customer_id,
-        d.full_name,
         CAST(
             ROUND(
                 CASE
@@ -208,7 +204,6 @@ cleaned_customers AS (
 )
 INSERT INTO dim_customers (
     customer_id,
-    full_name,
     age,
     city,
     country,
@@ -222,7 +217,6 @@ INSERT INTO dim_customers (
 )
 SELECT
     customer_id,
-    full_name,
     clean_age,
     city,
     country,
